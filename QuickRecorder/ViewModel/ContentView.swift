@@ -387,7 +387,7 @@ extension AppDelegate {
     }
     
     func createNewWindow(view: some View, title: String, random: Bool = false, only: Bool = true) {
-        guard let screen = SCContext.getScreenWithMouse() else { return }
+        guard let screen = NSApp.keyWindow?.screen ?? SCContext.getScreenWithMouse() else { return }
         if only { closeAllWindow() }
         var seed = 0.0
         if random { seed = CGFloat(Int(arc4random_uniform(401)) - 200) }
