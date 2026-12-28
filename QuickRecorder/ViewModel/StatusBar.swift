@@ -144,7 +144,7 @@ struct StatusBarItem: View {
                         if SCContext.streamType != nil  && !visible && !(NSApp.windows.first(where: { $0.title == "Recording Controller".local })?.isVisible ?? false) {
                             guard let screen = SCContext.getScreenWithMouse() else { return }
                             let width = getStatusBarWidth()
-                            let wX = (screen.frame.width - width) / 2
+                            let wX = (screen.frame.width - width) / 2 + screen.frame.minX
                             let contentView = NSHostingView(rootView: StatusBarItem())
                             contentView.frame = NSRect(x: wX, y: screen.visibleFrame.maxY, width: width, height: 24)
                             controlPanel.setFrame(contentView.frame, display: true)
