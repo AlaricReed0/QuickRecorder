@@ -46,6 +46,8 @@
 	<string>Scriptable</string>
 	<key>SUFeedURL</key>
 	<string>https://raw.githubusercontent.com/AlaricReed0/QuickRecorder/appcast/appcast.xml</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
 	<key>SUPublicEDKey</key>
 	<string>dyZlhc+xpCsc6CKg51xQmiz32Fty+WkIqvAxSRDHxOI=</string>
 	<key>UTExportedTypeDeclarations</key>
