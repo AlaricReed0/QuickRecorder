@@ -19,11 +19,11 @@
 - macOS 12.3 and Later
 
 ### Install:
-Download the latest installation file [here](../../releases/latest) or install via Homebrew:
+Download the latest `.dmg` from [GitHub Releases](../../releases/latest), drag `QuickRecorder.app` into `/Applications`.
 
-```bash
-brew install lihaoyun6/tap/quickrecorder
-```
+> **First-Launch Note (Self-Signed Build)**: Because this personal fork is signed with a fixed self-signed certificate (not Apple Notarized), macOS Gatekeeper may block the first launch. Go to **System Settings → Privacy & Security → Open Anyway**, or run `xattr -cr /Applications/QuickRecorder.app` once. Subsequent Sparkle updates preserve your Screen Recording permissions without re-authorization.
+
+For secondary development & CI/CD release instructions, see [DEV_NOTES.md](./DEV_NOTES.md), [PRD.md](./PRD.md), [STATUS.md](./STATUS.md), and [CHANGELOG.md](./CHANGELOG.md).
 
 ### Features/Usage:
 - You can use QuickRecorder to record your screens / windows / applications / mobile devices... etc.
