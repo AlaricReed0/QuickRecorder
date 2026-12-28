@@ -85,21 +85,17 @@ jobs:
 
       - name: Package DMG
         run: |
-          brew install create-dmg
-          mkdir -p release_output
+          mkdir -p release_output dmg_stage
           APP_PATH="build/Build/Products/Release/${{ env.APP_NAME }}.app"
           DMG_PATH="release_output/${{ env.APP_NAME }}-${{ env.VERSION }}.dmg"
 
-          create-dmg \
-            --volname "${{ env.APP_NAME }} ${{ env.VERSION }}" \
-            --window-pos 200 120 \
-            --window-size 600 400 \
-            --icon-size 100 \
-            --icon "${{ env.APP_NAME }}.app" 175 120 \
-            --hide-extension "${{ env.APP_NAME }}.app" \
-            --app-drop-link 425 120 \
-            "$DMG_PATH" \
-            "$APP_PATH"
+          cp -R "$APP_PATH" dmg_stage/
+          ln -s /Applications dmg_stage/Applications
+          hdiutil create -volname "${{ env.APP_NAME }} ${{ env.VERSION }}" \
+            -srcfolder dmg_stage \
+            -ov -format UDZO \
+            "$DMG_PATH"
+          rm -rf dmg_stage
 
       - name: Setup Sparkle Tools
         uses: jozefizso/setup-sparkle@v2
