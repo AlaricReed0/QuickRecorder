@@ -108,8 +108,12 @@ jobs:
 
       - name: Fetch Existing appcast.xml
         run: |
-          git fetch origin appcast || true
-          git show origin/appcast:appcast.xml > release_output/appcast.xml || true
+          if git fetch origin appcast 2>/dev/null && git show origin/appcast:appcast.xml > release_output/appcast.xml 2>/dev/null; then
+            echo "Loaded existing appcast.xml"
+          else
+            rm -f release_output/appcast.xml
+            echo "No existing appcast.xml, will create a fresh one"
+          fi
 
       - name: Generate Sparkle Appcast
         env:
