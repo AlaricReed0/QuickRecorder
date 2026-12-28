@@ -1,0 +1,30 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>QuickRecorder</title>
+        <item>
+            <title>1.7.2</title>
+            <pubDate>Mon, 28 Dec 2026 03:11:31 +0000</pubDate>
+            <sparkle:version>209</sparkle:version>
+            <sparkle:shortVersionString>1.7.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.3</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/AlaricReed0/QuickRecorder/releases/download/v1.7.2/QuickRecorder-1.7.2.dmg" length="5388297" type="application/octet-stream" sparkle:edSignature="bCgV+/WSvWsEpxTDjqQUzNOO3OaJLDS9O0p0KWAfUFRD9x0AGiNc0vvdfmZQCbB82hlLaSXf5yq+jccnqBHDDQ=="/>
+        </item>
+        <item>
+            <title>1.7.1</title>
+            <pubDate>Mon, 28 Dec 2026 02:17:29 +0000</pubDate>
+            <sparkle:version>208</sparkle:version>
+            <sparkle:shortVersionString>1.7.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.3</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/AlaricReed0/QuickRecorder/releases/download/v1.7.1/QuickRecorder-1.7.1.dmg" length="5398503" type="application/octet-stream" sparkle:edSignature="nGOYgj0AeHrc5Ez4NycJqlbIrOTv+KavkcgGGmzLfHBj06DCQKQgrYxut0oj0F0i00HKIEi5eIQVFvEhsyY1Bw=="/>
+        </item>
+        <item>
+            <title>1.7.0</title>
+            <pubDate>Mon, 28 Dec 2026 01:31:00 +0000</pubDate>
+            <sparkle:version>207</sparkle:version>
+            <sparkle:shortVersionString>1.7.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.3</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/AlaricReed0/QuickRecorder/releases/download/v1.7.0/QuickRecorder-1.7.0.dmg" length="4701740" type="application/octet-stream" sparkle:edSignature="qcYvsrFNlvoFLkDW8pY27Uw2pyVlJYRAVhydifW8Yux7mBV5D6wuKS+DiZwp77BPZCJ9zKvTw1b+oFyTPWTPDg=="/>
+        </item>
+    </channel>
+</rss>
