@@ -371,11 +371,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCStreamOu
                 mainPanel.isReleasedWhenClosed = false
                 mainPanel.isMovableByWindowBackground = true
                 mainPanel.collectionBehavior = [.canJoinAllSpaces]
-                mainPanel.center()
-                if let screen = mainPanel.screen {
+                if let screen = SCContext.getScreenWithMouse() ?? NSScreen.main ?? mainPanel.screen {
                     let wX = (screen.frame.width - mainPanel.frame.width) / 2 + screen.frame.minX
                     let wY = (screen.frame.height - mainPanel.frame.height) / 2 + screen.frame.minY
                     mainPanel.setFrameOrigin(NSPoint(x: wX, y: wY))
+                } else {
+                    mainPanel.center()
                 }
                 mainPanel.makeKeyAndOrderFront(self)
                 if #unavailable(macOS 13) { NSApp.activate(ignoringOtherApps: true) }
@@ -386,6 +387,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCStreamOu
     }
     
     func openSettingPanel() {
+        let targetScreen = SCContext.getScreenWithMouse()
         NSApp.activate(ignoringOtherApps: true)
         if #available(macOS 14, *) {
             NSApp.mainMenu?.items.first?.submenu?.item(at: 3)?.performAction()
@@ -393,6 +395,15 @@ class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCStreamOu
             NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
         } else {
             NSApp.sendAction(Selector(("showPreferencesWindow:")), to: nil, from: nil)
+        }
+        if let screen = targetScreen {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                if let settingsWindow = NSApp.keyWindow {
+                    let wX = (screen.frame.width - settingsWindow.frame.width) / 2 + screen.frame.minX
+                    let wY = (screen.frame.height - settingsWindow.frame.height) / 2 + screen.frame.minY
+                    settingsWindow.setFrameOrigin(NSPoint(x: wX, y: wY))
+                }
+            }
         }
     }
     
