@@ -115,11 +115,10 @@ jobs:
         env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: |
-          echo "$SPARKLE_PRIVATE_KEY" > ed_key.pem
-          generate_appcast release_output/ \
+          echo "$SPARKLE_PRIVATE_KEY" | generate_appcast \
+            --ed-key-file - \
             --download-url-prefix "https://github.com/${{ github.repository }}/releases/download/${{ env.TAG_NAME }}/" \
-            --ed-key-file ed_key.pem
-          rm ed_key.pem
+            release_output/
 
       - name: Push Updated appcast.xml to appcast Branch
         run: |
